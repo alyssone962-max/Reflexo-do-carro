@@ -1,0 +1,45 @@
+-- Nome do Script: Custom_Graphics_Changer_V19 (Remoção de Skybox e Calor Máximo)
+
+-- 1. Serviços
+local Lighting = game:GetService("Lighting")
+
+if not Lighting then
+    warn("Serviço Lighting não encontrado. O script não pode continuar.")
+    return
+end
+
+-- 2. REMOÇÃO DA SKYBOX ❗
+local Sky = Lighting:FindFirstChildOfClass("Sky")
+if Sky then
+    Sky:Destroy()
+    print("Skybox removida. O céu voltará à configuração padrão de Lighting.")
+end
+
+-- 3. Ajustes de Iluminação Geral (Foco no Calor e Sombras Fortes)
+Lighting.Brightness = 1.7
+Lighting.GeographicLatitude = 20
+Lighting.ClockTime = 14
+Lighting.FogEnd = 10000000
+
+-- Cor da Luz Solar (Top)
+Lighting.ColorShift_Top = Color3.new(1, 0.95, 0.7) 
+Lighting.ColorShift_Bottom = Color3.new(0.5, 0.5, 0.5)
+
+-- Escalas de Difusão e Especular do Ambiente
+Lighting.EnvironmentDiffuseScale = 0.6
+Lighting.EnvironmentSpecularScale = 0.6
+
+-- 4. Adicionar Efeitos Visuais
+
+-- ScreenSpaceReflections (Reflexos Detalhados)
+local SSR = Lighting:FindFirstChild("ScreenSpaceReflections")
+if not SSR then 
+    SSR = Instance.new("ScreenSpaceReflections") 
+    SSR.Parent = Lighting 
+end
+SSR.Enabled = true
+
+-- Ajuste da Água
+Lighting.WaterReflectance = 0.7
+
+print("Configurações de iluminação ajustadas: Skybox removida e sensação de calor forte aplicada.")
